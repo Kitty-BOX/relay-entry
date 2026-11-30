@@ -35,24 +35,29 @@
 <div class="wrap">
   <h1>🌐 DSH 中转 · 外网入口</h1>
   <div class="sub">外网隧道会间歇掉线/换域名，本页每 30 秒自动刷新，列出当前<b>所有可用</b>入口。<br>
-  免费版隧道在浏览器里会有一行「公共服务」提示，<b>不影响 API 工具调用</b>；校园网内请直接用「③ 校园直连」，无提示无轮换。</div>
+  免费版隧道在浏览器里会有一行「公共服务」提示，<b>不影响 API 工具调用</b>；校园网内请直接用「③ 校园直连」，无提示无轮换。<br>
+  <b>一句话选路：短问题用 ①（地址永久不变），回答可能很长时用 ②（地址会轮换，但不会被掐断）。</b></div>
 
   <div class="card rec">
-    <div class="lbl">① serveo 固定入口（外网最稳，推荐）</div>
+    <div class="lbl">① serveo 固定域名 · 短请求 / 控制台（地址永久不变）</div>
     <div class="row2">
       <div><div class="lbl2">API Base URL（含 /v1）</div><div class="url" id="v1p">https://recipiunt.serveousercontent.com/v1</div></div>
       <div><div class="lbl2">控制台（拼 ?key=你的key）</div><div class="url" id="csp">https://recipiunt.serveousercontent.com/console</div></div>
     </div>
     <div class="row"><button onclick="cp('v1p')">复制 API</button><button onclick="cp('csp')">复制控制台</button></div>
+    <div class="note">✅ 地址固定不变，配置里写死这一个就行。<br>
+    ⚠️ 免费通道有约 10 秒的单请求上限：一次回答超过这个时长（约 600 tokens 以上）会被掐断，表现为 <code>502</code>、空回复或流式中断；<b>长回答请走 ②</b>。</div>
   </div>
 
-  <div class="card">
-    <div class="lbl">② localhost.run 备用（域名会轮换）</div>
+  <div class="card rec">
+    <div class="lbl">② localhost.run 长回答入口（回答长就用这个，不会被掐断）</div>
     <div class="row2">
       <div><div class="lbl2">API Base URL</div><div class="url" id="v1b">https://7b294d96c65d3e.app.lhr.life/v1</div></div>
       <div><div class="lbl2">控制台</div><div class="url" id="csb">https://7b294d96c65d3e.app.lhr.life/console</div></div>
     </div>
     <div class="row"><button onclick="cp('v1b')">复制 API</button><button onclick="cp('csb')">复制控制台</button></div>
+    <div class="note">✅ 实测 25 秒级的长回答（非流式 1200 tokens）完整返回，流式也完整（带 <code>[DONE]</code>）。<br>
+    ⚠️ 隧道重连时域名会变（大约几小时到几天一次），所以<b>不要写死</b>；本页会自动刷新成最新域名，以本页为准。</div>
   </div>
 
   <div class="card">
@@ -93,11 +98,13 @@
   <div class="tip">
     用法：把 <b>API Base URL</b> 填进 Cline / Cherry / OpenAI 兼容工具，再用<b>你自己的 key</b> 填 API Key；
     控制台地址后面拼 <code>?key=你的key</code>。本页不含任何 key。<br>
+    <b>建议的客户端设置</b>：开 <code>stream: true</code>（流式，首字更快也更不容易被掐断）；
+    超时给到 <b>120 秒以上</b>；<code>max_retries</code> 设 0～1（重试会让“等待”成倍变长）。<br>
     若实时刷新一直失败（raw.githubusercontent 被限），上面是<b>内置</b>最新值（最多滞后 2 分钟）。
     入口都打不开时：多为隧道在自愈（watchdog 每 15 秒重连），稍等或换另一个入口。
   </div>
   <div class="ok" id="ok"></div>
-  <div class="meta" id="meta">最近更新：2026-11-30 09:56:01 +0800</div>
+  <div class="meta" id="meta">最近更新：2026-11-30 09:56:57 +0800</div>
 </div>
 <script>
 function el(id){return document.getElementById(id);}
@@ -112,6 +119,7 @@ function cp(id){ var t=el(id).textContent.trim();
       var ep=(d&&d.endpoints)||[];
       if(ep[0]&&ep[0].v1){el('v1p').textContent=ep[0].v1;el('csp').textContent=ep[0].console;}
       if(ep[1]&&ep[1].v1){el('v1b').textContent=ep[1].v1;el('csb').textContent=ep[1].console;}
+      if(d&&d.longAnswer&&d.longAnswer.v1){el('v1b').textContent=d.longAnswer.v1;}
       if(ep[2]&&ep[2].v1){el('v1c').textContent=ep[2].v1;el('csc').textContent=ep[2].console;}
       var g=(d&&d.gateway&&d.gateway.endpoints)||[];
       if(g[0]&&g[0].v1){el('gw1').textContent=g[0].v1;}
