@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-03 22:48:08 +0800",
+  "updated": "2026-12-03 22:50:15 +0800",
   "relayInternal": "121.195.160.249:18971",
   "endpoints": [
     { "label": "serveo 固定域名（固定不变；短请求 / 控制台 / 查模型）", "url": "https://recipiunt.serveousercontent.com", "v1": "https://recipiunt.serveousercontent.com/v1", "console": "https://recipiunt.serveousercontent.com/console" },
