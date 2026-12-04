@@ -1,12 +1,12 @@
 {
-  "updated": "2026-12-04 12:14:09 +0800",
+  "updated": "2026-12-04 12:16:16 +0800",
   "relayInternal": "121.195.160.249:18971",
   "endpoints": [
     { "label": "serveo 固定域名（固定不变；短请求 / 控制台 / 查模型）", "url": "https://recipiunt.serveousercontent.com", "v1": "https://recipiunt.serveousercontent.com/v1", "console": "https://recipiunt.serveousercontent.com/console" },
-    { "label": "localhost.run 长回答入口（长回答必须用这个；域名会轮换）", "url": "https://921b89274c8082.app.lhr.life", "v1": "https://921b89274c8082.app.lhr.life", "console": "https://921b89274c8082.app.lhr.life" },
+    { "label": "localhost.run 长回答入口（长回答必须用这个；域名会轮换）", "url": "https://5dbcab460409c2.app.lhr.life", "v1": "https://5dbcab460409c2.app.lhr.life", "console": "https://5dbcab460409c2.app.lhr.life" },
     { "label": "校园网直连（仅校内可达，无警告页）", "url": "http://121.195.160.249:18971", "v1": "http://121.195.160.249:18971/v1", "console": "http://121.195.160.249:18971/console" }
   ],
-  "longAnswer": { "url": "https://921b89274c8082.app.lhr.life", "v1": "https://921b89274c8082.app.lhr.life/v1", "note": "回答较长（大约 >600 tokens）或非流式长任务时用这个入口；serveo 免费通道约 10 秒会掐断连接" },
+  "longAnswer": { "url": "https://5dbcab460409c2.app.lhr.life", "v1": "https://5dbcab460409c2.app.lhr.life/v1", "note": "回答较长（大约 >600 tokens）或非流式长任务时用这个入口；serveo 免费通道约 10 秒会掐断连接" },
   "gateway": {
     "service": "jz-bridge 网关 /v1（OpenAI 兼容）",
     "endpoints": [
